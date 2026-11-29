@@ -4,6 +4,8 @@ Per-image gated fusion of ResNet101 and DenseNet169 for four-class brain tumor M
 classification (glioma, meningioma, pituitary tumor, no tumor), evaluated under one
 leakage-controlled protocol.
 
+Open Notebook 00 in Colab: https://colab.research.google.com/github/aahadit/ahad-research/blob/main/notebooks/00_setup_env_check.ipynb
+
 Author: Mohd Ahad · Supervisor: Prof. Dr. Tamanna Siddiqui · Dept. of Computer Science, AMU
 
 ## Where things live
