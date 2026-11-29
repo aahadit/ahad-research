@@ -1,0 +1,15 @@
+# All persistent files live under drive_root. local_cache is fast scratch space on the Colab VM.
+drive_root: /content/drive/MyDrive/btgate_work
+local_cache: /content/cache
+repo_url: https://github.com/aahadit/ahad-research.git
+
+subdirs:
+  raw: data/raw
+  processed: data/processed
+  audit: data/audit
+  splits: splits
+  lockbox: lockbox
+  runs: runs
+  fusion: fusion
+  results: results
+  env: env

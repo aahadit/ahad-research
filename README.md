@@ -1,0 +1,40 @@
+# ahad-research
+
+Per-image gated fusion of ResNet101 and DenseNet169 for four-class brain tumor MRI
+classification (glioma, meningioma, pituitary tumor, no tumor), evaluated under one
+leakage-controlled protocol.
+
+Author: Mohd Ahad · Supervisor: Prof. Dr. Tamanna Siddiqui · Dept. of Computer Science, AMU
+
+## Where things live
+
+| Place | Holds |
+| --- | --- |
+| This repo (GitHub) | Code, configs, notebooks, the analysis plan, the decisions log |
+| `MyDrive/btgate_work/` (Google Drive) | Datasets, splits, checkpoints, logits, results |
+
+Notebooks are thin: each one runs a setup cell, then calls functions in `src/btgate`.
+
+## Run order
+
+| Phase | Notebook | Status |
+| --- | --- | --- |
+| 0. Setup | `notebooks/00_setup_env_check.ipynb` | ready |
+| 1. Data audit | `01_download_manifest`, `02_audit_dedup_groups` | to do |
+| 2. Preprocessing | `03_preprocess_shortcut_probe` | to do |
+| 3. Splits | `04_splits_lockbox` | to do |
+| 4. Member tuning | `05_tune_members` | to do |
+| 5. Member training | `06_train_members_cv` | to do |
+| 6. Headroom | `07_headroom_diversity` | to do |
+| 7. Fit fusion rules | `08_fit_fusion_rules` | to do |
+| — | **Freeze: git tag `plan-frozen`** | — |
+| 8. Open the test | `09_open_test_once` | to do |
+| 9. External test | `10_external_validation` | to do |
+| 10. Explain and cost | `11_xai_gate_behaviour`, `12_cost_profiling` | to do |
+| 11. Write-up | `13_figures_tables` | to do |
+
+## Rules
+
+1. Test and external labels are read only by `09_open_test_once`, after the `plan-frozen` tag.
+2. Every change to the plan is dated in `docs/decisions_log.md` with its reason.
+3. Every reported number must trace to a file saved in `MyDrive/btgate_work/results/`.

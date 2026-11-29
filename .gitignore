@@ -1,0 +1,21 @@
+# Data and model files live on Google Drive, never in git
+*.npy
+*.npz
+*.pt
+*.pth
+*.zip
+*.mat
+*.parquet
+data/
+runs/
+lockbox/
+
+# Secrets
+kaggle.json
+.env
+
+# Python and notebooks
+__pycache__/
+*.egg-info/
+.ipynb_checkpoints/
+.venv/

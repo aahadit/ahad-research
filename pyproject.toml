@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "btgate"
+version = "0.1.0"
+description = "Per-image gated fusion of ResNet101 and DenseNet169 for brain tumor MRI"
+requires-python = ">=3.10"
+# torch and torchvision are not listed: Colab ships them, and reinstalling breaks CUDA.
+# Exact versions of everything are written to env.txt by notebook 00.
+dependencies = [
+    "numpy",
+    "pandas",
+    "pyarrow",
+    "scikit-learn",
+    "scipy",
+    "statsmodels",
+    "pyyaml",
+    "pillow",
+    "opencv-python-headless",
+    "imagehash",
+    "kagglehub",
+    "tqdm",
+    "matplotlib",
+    "grad-cam",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
