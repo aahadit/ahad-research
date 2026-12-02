@@ -22,7 +22,7 @@ Notebooks are thin: each one runs a setup cell, then calls functions in `src/btg
 | Phase | Notebook | Status |
 | --- | --- | --- |
 | 0. Setup | `notebooks/00_setup_env_check.ipynb` | done 2 Dec 2026 (T4: ~11.5 min per run; full plan ~16.9 GPU-h) |
-| 1. Data audit | `01_download_manifest` (ready), `02_audit_dedup_groups` | in progress |
+| 1. Data audit | `01_download_manifest` (done 2 Dec 2026), `02_audit_dedup_groups` | in progress |
 | 2. Preprocessing | `03_preprocess_shortcut_probe` | to do |
 | 3. Splits | `04_splits_lockbox` | to do |
 | 4. Member tuning | `05_tune_members` | to do |
