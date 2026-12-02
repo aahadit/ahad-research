@@ -21,6 +21,7 @@ dependencies = [
     "opencv-python-headless",
     "imagehash",
     "kagglehub",
+    "requests",
     "tqdm",
     "matplotlib",
     "grad-cam",

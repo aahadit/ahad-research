@@ -16,3 +16,5 @@ Entries are never deleted; a reversed decision gets a new entry.
 | 2026-11-23 | Holm correction across the 5 planned gate comparisons | Multiple comparisons were not controlled | 2.4.1 Performance Evaluation Metrics |
 | 2026-11-23 | Optimizer AdamW (report: Adam); no label smoothing | Decoupled weight decay is standard; smoothing would change calibration, which H2 measures | 2.4.1 Individual Model Training |
 | 2026-11-23 | Both members use torchvision IMAGENET1K_V1 weights | Same pretraining recipe, so member differences come from architecture | 2.4.1 Feature Extraction |
+| 2026-12-02 | Dataset sources, versions and checksums copied from aahadit/safura-research (`configs/data_sources.yaml`) | Both studies use identical, already-verified files | 2.4.1 Dataset Description |
+| 2026-12-02 | PMRAM raw set expected to hold 1,505 images, not 1,600 as its page states (found in Safura's 29 Nov 2026 run; confirm in notebook 01) | Report the real count; the external-set decision waits for overlap screening | Plan Section 4 |
