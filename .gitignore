@@ -6,9 +6,9 @@
 *.zip
 *.mat
 *.parquet
-data/
-runs/
-lockbox/
+/data/
+/runs/
+/lockbox/
 
 # Secrets
 kaggle.json
