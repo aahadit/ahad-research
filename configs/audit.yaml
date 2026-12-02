@@ -1,0 +1,13 @@
+# Phase 1 audit settings (notebook 02). Change a value only before the split (notebook 04),
+# and record the change in docs/decisions_log.md.
+
+thumb_size: 128          # grayscale thumbnail side used for hashing and NCC
+
+near_duplicates:
+  phash_max_dist: 10     # candidate if any of the 8 flip/rotation pHashes is within 10 of 64 bits
+  ncc_min: 0.95          # verified near-duplicate if aligned thumbnails correlate at least this much
+  review_band: [0.90, 0.97]   # pairs with NCC in this band are drawn for a by-eye check
+
+figshare_match:
+  phash_max_dist: 12     # Kaggle tumor image vs Figshare slice: candidate distance
+  ncc_min: 0.95          # verified match

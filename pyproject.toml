@@ -20,6 +20,7 @@ dependencies = [
     "pillow",
     "opencv-python-headless",
     "imagehash",
+    "h5py",
     "kagglehub",
     "requests",
     "tqdm",
