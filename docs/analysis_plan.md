@@ -13,7 +13,7 @@ ResNet101 and DenseNet169 are fine-tuned separately. A small gate (8 → 16 → 
 ## 2. Data
 
 - Kaggle Brain Tumor MRI v1: 6,996 of 7,023 images; 27 excluded for doubtful labels (`removed_images.csv`).
-- 631 units (to be updated after the copy re-check of notebook 04b, which runs before any training). A unit is one patient, or one image with all its copies, and is never divided between training and testing.
+- 628 units, after a copy re-check on the final images (notebook 04b). A unit is one patient, or one image with all its copies, and is never divided between training and testing.
 - The official test folder is not used: 1,300 of its 1,307 kept images share a unit with the training folder.
 - No external test: three public candidates (PMRAM, BDNeuro-MRI v8, Mendeley 82mtzd8x72) are mostly copies of Kaggle images. This is reported as a finding and as a limitation.
 - Every image is preprocessed the same way: grayscale, head crop (version 2), square, 256 × 256, intensity standardised.
@@ -45,7 +45,7 @@ All 6,996 test predictions are pooled.
 - **Interval.** 95% bootstrap interval (10,000 resamples of whole units).
 - **Six planned comparisons, Holm-corrected together:** errors of the gate against soft voting, best fixed weight, logistic regression, MLP and best single network; Brier score of the gate against soft voting.
 - **Decision.** A hypothesis is supported only if every comparison it names favours the gate with Holm-adjusted p < 0.05. Otherwise it is reported as not supported, with the difference and its interval.
-- **Detectable difference** (simulation on the real units, notebook 04, before correction for several comparisons): a true gain of 1 percentage point is found with a probability of 0.59 to 1.00, and one of 0.5 points with 0.20 to 0.71, depending on how often the methods disagree and how alike images of one unit are.
+- **Detectable difference** (simulation on the real units, notebook 04b, before correction for several comparisons): a true gain of 1 percentage point is found with a probability of 0.60 to 1.00, and one of 0.5 points with 0.19 to 0.70, depending on how often the methods disagree and how alike images of one unit are.
 - **"No relevant difference"** is claimed only if the whole 95% interval lies within ±0.5 percentage points of accuracy.
 
 ## 7. Secondary analyses (described, not used to decide)

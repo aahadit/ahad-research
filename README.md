@@ -24,8 +24,8 @@ Notebooks are thin: each one runs a setup cell, then calls functions in `src/btg
 | 0. Setup | `notebooks/00_setup_env_check.ipynb` | done 2 Dec 2026 (T4: ~11.5 min per run; full plan ~16.9 GPU-h) |
 | 1. Data audit | `01_download_manifest` (done 2 Dec 2026), `02_audit_dedup_groups` (done 23 Dec 2026) | done |
 | 2. Preprocessing | `03_preprocess_shortcut_probe` (done 23 Dec 2026; do not re-run), `03b_fix_headcrop` (done 23 Dec 2026) | done |
-| 3. Nested folds | `04_nested_folds` (done 23 Dec 2026; do not re-run), `04b_copy_recheck` | 04b ready |
-| 4-5. Tune and train members | `05_train_members` | pilot passed 23 Dec 2026; full training after 04b and after the plan is approved |
+| 3. Nested folds | `04_nested_folds` (done 23 Dec 2026; do not re-run), `04b_copy_recheck` (done 23 Dec 2026) | done |
+| 4-5. Tune and train members | `05_train_members` | pilot passed 23 Dec 2026; full training after the plan is approved |
 | 6. Headroom | `07_headroom_diversity` | to do |
 | 7. Fit fusion rules | `08_fit_fusion_rules` | to do |
 | — | **Freeze: git tag `plan-frozen`** | — |
