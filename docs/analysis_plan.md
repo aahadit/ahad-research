@@ -1,6 +1,6 @@
 # Analysis plan
 
-**Status: DRAFT v1, 23 December 2026. Not yet approved.** It is frozen (git tag `analysis-plan-v1`) after the supervisor agrees and before any network is trained. Later changes go into `decisions_log.md` with a date and a reason.
+**Status: APPROVED and FROZEN, version 1, 24 December 2026.** Approved by the supervisor, Prof. Dr. Tamanna Siddiqui (reported by Mohd Ahad on 24 December 2026), before any network was trained; git tag `analysis-plan-v1`. This file is not edited any more. Any later change goes into `decisions_log.md` with a date and a reason.
 
 ## 1. Question
 
@@ -61,10 +61,10 @@ All 6,996 test predictions are pooled.
 
 One public collection; 2-D slices; patients known only for images matched to Figshare; some no-tumor images show visible abnormalities, come from other scan types (including CT) or keep a thin frame line after cropping; the five rounds share training data, so the test describes these trained models rather than all possible retrainings; one training repetition per fold.
 
-## 9. Approval needed
+## 9. Points approved
 
-- [ ] Nested cross-validation instead of the official test folder
-- [ ] No external test
-- [ ] The three hypotheses and the decision rule in section 6
-- [ ] The ±0.5 point margin
-- [ ] Tuning limited to the learning rate
+- [x] Nested cross-validation instead of the official test folder
+- [x] No external test
+- [x] The three hypotheses and the decision rule in section 6
+- [x] The ±0.5 point margin
+- [x] Tuning limited to the learning rate
