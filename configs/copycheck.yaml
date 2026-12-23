@@ -1,0 +1,8 @@
+# Copy re-check on the repaired crops (notebook 04b). Rules fixed before the result was seen.
+patient_quantile: 0.999      # threshold = this quantile of the best match among other known patients
+minimum_threshold: {sscd: 0.85, rank: 0.85}   # never looser than the first audit's rules
+max_unit_share: 0.15
+sscd:
+  url: https://dl.fbaipublicfiles.com/sscd-copy-detection/sscd_disc_mixup.torchscript.pt
+  sha256: 9f26bd4c848cc19b73d2ae92eea6e04886f61a7b764ceb7a13aeee62e6a6db56
+  drive_copy: /content/drive/MyDrive/btf_work/data/cache/sscd_disc_mixup.torchscript.pt

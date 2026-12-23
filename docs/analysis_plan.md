@@ -13,7 +13,7 @@ ResNet101 and DenseNet169 are fine-tuned separately. A small gate (8 → 16 → 
 ## 2. Data
 
 - Kaggle Brain Tumor MRI v1: 6,996 of 7,023 images; 27 excluded for doubtful labels (`removed_images.csv`).
-- 631 units. A unit is one patient, or one image with all its copies, and is never divided between training and testing.
+- 631 units (to be updated after the copy re-check of notebook 04b, which runs before any training). A unit is one patient, or one image with all its copies, and is never divided between training and testing.
 - The official test folder is not used: 1,300 of its 1,307 kept images share a unit with the training folder.
 - No external test: three public candidates (PMRAM, BDNeuro-MRI v8, Mendeley 82mtzd8x72) are mostly copies of Kaggle images. This is reported as a finding and as a limitation.
 - Every image is preprocessed the same way: grayscale, head crop (version 2), square, 256 × 256, intensity standardised.
@@ -31,7 +31,7 @@ ResNet101 and DenseNet169 are fine-tuned separately. A small gate (8 → 16 → 
 
 ImageNet weights (`IMAGENET1K_V1`), head 256 → 4 with dropout 0.3, cross-entropy without label smoothing, AdamW (weight decay 1e-4), batch 32, 224 × 224 crops. Stage 1: head only, 3 epochs. Stage 2: last two stages of the backbone, at most 25 epochs, stop after 5 epochs without improvement.
 
-**Only the backbone learning rate is tuned**, 1e-4 or 3e-4, separately for each network and each round: both are run on the round's first inner fold, and the lower validation loss wins. Test images of a round never influence its choice. Total: 50 runs plus 10 extra for tuning = 60 runs, about 11.5 GPU-hours plus data loading.
+**Only the backbone learning rate is tuned**, 1e-4 or 3e-4, separately for each network and each round: both are run on the round's first inner fold, and the lower validation loss wins. Test images of a round never influence its choice. Total: 50 runs plus 10 extra for tuning = 60 runs, 3 to 7 GPU-hours as measured in the pilot.
 
 ## 5. Methods compared
 
