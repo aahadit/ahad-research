@@ -26,10 +26,11 @@ def file_features(m: pd.DataFrame) -> pd.DataFrame:
     return f.reset_index(drop=True)
 
 
-def image_features(X: np.ndarray) -> pd.DataFrame:
+def image_features(X: np.ndarray, mask_fn=None) -> pd.DataFrame:
+    mask_fn = mask_fn or (lambda a: head_mask(a, sigma=1.0))
     rows = []
     for a in X:
-        m = head_mask(a, sigma=1.0)
+        m = mask_fn(a)
         ys, xs = np.nonzero(m)
         h = ys.max() - ys.min() + 1 if len(ys) else 1
         w = xs.max() - xs.min() + 1 if len(xs) else 1

@@ -1,4 +1,6 @@
-"""Adapted from aahadit/safura-research (src/btf/preprocess.py), so both studies prepare images the same way.
+"""VERSION 1, superseded by headcrop.py: used only by notebook 03, and by 03b to measure its failures.
+
+Adapted from aahadit/safura-research (src/btf/preprocess.py), so both studies prepare images the same way.
 
 grayscale -> crop to the head -> pad to a centred square -> resize -> standardise intensity.
 The crop removes framing and image size, and the standardisation removes overall brightness and

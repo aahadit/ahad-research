@@ -1,0 +1,6 @@
+# Nested cross-validation (notebook 04). Fixed before any model is trained.
+seed: 2026
+k_outer: 5
+k_inner: 5
+val_share: 0.12        # of each inner training part, per class, for early stopping only
+max_class_deviation: 0.05   # an outer fold may hold 15-25% of a class
