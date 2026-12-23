@@ -1,0 +1,11 @@
+# Phase 2 settings (notebook 03). Fixed before any model is trained.
+image_size: 256          # stored size; training crops 224 from it, evaluation resizes to 224
+standardize: true        # map the 0.5-99.5 intensity percentiles of the head to 0-255, per image
+max_unit_share: 0.15     # if one unit would hold more than this share of a class, see units.py
+probe_seed: 0
+
+# Second audit of the same files: aahadit/safura-research, notebook 03c, run 10 Dec 2026.
+# Only its unit_id and excluded columns are used here, never its train/val/test assignment.
+second_audit:
+  drive_path: /content/drive/MyDrive/btf_work/data/manifests/split_v3.csv
+  sha256: a66d23d2b29287432b880d48a625da7eae63ddd849932c8b924eefdbf8261965
