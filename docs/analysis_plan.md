@@ -45,6 +45,7 @@ All 6,996 test predictions are pooled.
 - **Interval.** 95% bootstrap interval (10,000 resamples of whole units).
 - **Six planned comparisons, Holm-corrected together:** errors of the gate against soft voting, best fixed weight, logistic regression, MLP and best single network; Brier score of the gate against soft voting.
 - **Decision.** A hypothesis is supported only if every comparison it names favours the gate with Holm-adjusted p < 0.05. Otherwise it is reported as not supported, with the difference and its interval.
+- **Detectable difference** (simulation on the real units, notebook 04, before correction for several comparisons): a true gain of 1 percentage point is found with a probability of 0.59 to 1.00, and one of 0.5 points with 0.20 to 0.71, depending on how often the methods disagree and how alike images of one unit are.
 - **"No relevant difference"** is claimed only if the whole 95% interval lies within ±0.5 percentage points of accuracy.
 
 ## 7. Secondary analyses (described, not used to decide)
@@ -58,7 +59,7 @@ All 6,996 test predictions are pooled.
 
 ## 8. Known limits
 
-One public collection; 2-D slices; patients known only for images matched to Figshare; some no-tumor images show visible abnormalities; the five rounds share training data, so the test describes these trained models rather than all possible retrainings; one training repetition per fold.
+One public collection; 2-D slices; patients known only for images matched to Figshare; some no-tumor images show visible abnormalities, come from other scan types (including CT) or keep a thin frame line after cropping; the five rounds share training data, so the test describes these trained models rather than all possible retrainings; one training repetition per fold.
 
 ## 9. Approval needed
 

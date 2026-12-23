@@ -1,0 +1,17 @@
+# Member training (notebook 05). Values from docs/analysis_plan.md, section 4.
+members: [resnet101, densenet169]
+backbone_lr_grid: [1.0e-4, 3.0e-4]   # chosen per member and round on inner fold 0, lowest validation loss
+head_lr: 1.0e-3
+weight_decay: 1.0e-4
+batch_size: 32
+input_size: 224
+stage1_epochs: 3          # head only, backbone frozen
+stage2_epochs: 25         # last two backbone stages and the head, cosine decay
+patience: 5               # epochs without a lower validation loss
+augment:
+  area: [0.85, 1.0]       # random square crop, share of the image area
+  rotation_deg: 10
+  flip: 0.5
+  brightness: 0.1
+  contrast: 0.1
+keep_weights_of_inner: 0  # weights kept for Grad-CAM: one model per member and round
