@@ -31,7 +31,7 @@ Notebooks are thin: each one runs a setup cell, then calls functions in `src/btg
 | 8. Open the test | `07_open_test_once` | done 25 Dec 2026; H1, H2, H3 not supported |
 | 9. External test | dropped: public candidates are copies of Kaggle images | - |
 | 10. Explain and cost | `08_explain_and_cost` | done 25 Dec 2026 |
-| 11. Write-up | `09_figures_tables` | ready (CPU) |
+| 11. Write-up | `09_figures_tables` | done 25 Dec 2026; figures also in `paper/figures/` |
 
 ## Rules
 
