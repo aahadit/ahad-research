@@ -1,0 +1,9 @@
+# Grad-CAM and cost (notebook 08). Fixed before any Grad-CAM map was seen.
+figshare_match_min_ncc: 0.95   # whole-image agreement of the Kaggle image with the Figshare slice that owns the mask
+hit_tolerance_px: 16           # half a Grad-CAM cell (224 / 7 / 2)
+centre_sigma: 0.25             # baseline that always looks at the middle of the head: sigma as a share of the image width
+randomise: [head, last_stage, all]
+bn_batches: 10                 # batches used to re-estimate batch-norm statistics of randomised layers
+batch: 64
+seed: 20261225
+panel_per_class: 3

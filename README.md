@@ -28,9 +28,9 @@ Notebooks are thin: each one runs a setup cell, then calls functions in `src/btg
 | 4-5. Tune and train members | `05_train_members` | pilot passed 23 Dec 2026; done 24 Dec 2026 (60 runs, 3.9 GPU-h) |
 | 6-7. Headroom, fusion rules, freeze | `06_fit_fusion_rules` | done 24 Dec 2026; rules frozen |
 | — | **Freeze: git tag `plan-frozen`** | — |
-| 8. Open the test | `07_open_test_once` | ready; needs the tags `analysis-plan-v1` and `plan-frozen` |
+| 8. Open the test | `07_open_test_once` | done 25 Dec 2026; H1, H2, H3 not supported |
 | 9. External test | dropped: public candidates are copies of Kaggle images | - |
-| 10. Explain and cost | `08_explain_and_cost` | to do |
+| 10. Explain and cost | `08_explain_and_cost` | ready (T4 GPU) |
 | 11. Write-up | `09_figures_tables` | to do |
 
 ## Rules
