@@ -1,0 +1,12 @@
+# Test evaluation (notebook 07). Written before any test score was seen; follows docs/analysis_plan.md, section 6.
+sign_flip_draws: 100000
+bootstrap_resamples: 10000
+alpha: 0.05
+margin_points: 0.5              # "no relevant difference" if the whole 95% interval lies within +/- this
+ece_bins: 15
+seed: 20261224
+hypotheses:                     # all six comparisons are gate minus the other rule; negative favours the gate
+  H1: [[error, soft_voting], [error, fixed_weight]]
+  H2: [[brier_scaled, soft_voting]]
+  H3: [[error, logistic], [error, mlp]]
+  none: [[error, best_single]]  # in the Holm family, not part of a hypothesis

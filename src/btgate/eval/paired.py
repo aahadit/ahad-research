@@ -47,3 +47,44 @@ def power_table(sizes: np.ndarray, discordant=(0.02, 0.04), gains=(0.0, 0.005, 0
             z = net.sum(1) / np.sqrt(np.maximum((net.astype(float) ** 2).sum(1), 1e-9))
             out.append({"images_disagreeing": d, "true_gain": g, "power": round(float((np.abs(z) > crit).mean()), 3)})
     return out
+
+
+def unit_bootstrap(diff: np.ndarray, unit: np.ndarray, draws: int = 10_000, seed: int = 0) -> tuple[float, float]:
+    """95% percentile interval of the mean per-image difference, resampling whole units."""
+    _, code = np.unique(unit, return_inverse=True)
+    s, n = np.bincount(code, weights=np.asarray(diff, float)), np.bincount(code)
+    rng, means = np.random.default_rng(seed), []
+    for start in range(0, draws, 1000):
+        w = rng.multinomial(len(n), np.full(len(n), 1 / len(n)), min(1000, draws - start))
+        means.append((w @ s) / (w @ n))
+    lo, hi = np.percentile(np.concatenate(means), [2.5, 97.5])
+    return float(lo), float(hi)
+
+
+def macro_f1_bootstrap(pred_a, pred_b, y, unit, classes: int, draws: int = 10_000, seed: int = 0):
+    """Difference in macro-F1 (a minus b) with a 95% interval, resampling whole units."""
+    from .metrics import macro_f1
+    _, code = np.unique(unit, return_inverse=True)
+    U, C = code.max() + 1, classes
+    cms = [np.bincount(code * C * C + y * C + p, minlength=U * C * C).reshape(U, C * C) for p in (pred_a, pred_b)]
+    f = lambda w: macro_f1((w @ cms[0]).reshape(-1, C, C)) - macro_f1((w @ cms[1]).reshape(-1, C, C))
+    rng = np.random.default_rng(seed)
+    d = np.concatenate([f(rng.multinomial(U, np.full(U, 1 / U), min(1000, draws - s))) for s in range(0, draws, 1000)])
+    lo, hi = np.percentile(d, [2.5, 97.5])
+    return float(f(np.ones((1, U)))[0]), float(lo), float(hi)
+
+
+def mcnemar_exact(err_a: np.ndarray, err_b: np.ndarray) -> tuple[int, int, float]:
+    """(images only a gets wrong, only b gets wrong, two-sided exact p)."""
+    from scipy.stats import binomtest
+    a, b = int(((err_a == 1) & (err_b == 0)).sum()), int(((err_a == 0) & (err_b == 1)).sum())
+    return a, b, float(binomtest(a, a + b, 0.5).pvalue) if a + b else 1.0
+
+
+def holm(p) -> np.ndarray:
+    p = np.asarray(p, float)
+    order, adj, top = np.argsort(p), np.empty(len(p)), 0.0
+    for r, k in enumerate(order):
+        top = max(top, min(1.0, (len(p) - r) * p[k]))
+        adj[k] = top
+    return adj
