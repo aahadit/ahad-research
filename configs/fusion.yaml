@@ -1,0 +1,10 @@
+# Fusion rules (notebook 06). Written before any out-of-fold comparison was seen.
+cv_folds: 5                     # by unit, inside a round's out-of-fold predictions; score: negative log-likelihood (NLL)
+fixed_weight_step: 0.01
+logistic_c: [0.001, 0.01, 0.1, 1.0, 10.0, 100.0]
+network:                        # the gate and the MLP stacker get exactly the same treatment
+  learning_rate: 0.01
+  weight_decay: [0.0, 0.001, 0.01, 0.1]
+  epochs: [25, 50, 100, 200, 400, 800, 1600]
+  restarts: 5
+gate_collapse_sd: 0.02          # analysis plan 7.5
