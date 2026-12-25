@@ -1,0 +1,11 @@
+# Follow-up analyses (notebook 10). Written on 25 December 2026, after the test was opened and
+# before any of these numbers was seen. EXPLORATORY: they decide none of H1 to H3. See docs/followup_plan.md.
+seed: 20261225
+network:                          # wider tuning for the gate and the MLP stacker; both get exactly the same treatment
+  learning_rate: 0.01             # as in configs/fusion.yaml
+  weight_decay: [0.0, 0.001, 0.01, 0.1, 1.0, 10.0]
+  epochs: [1, 2, 3, 5, 8, 12, 18, 25, 50, 100, 200]
+  restarts: 5
+chooser:                          # can the eight probabilities show which network is right?
+  logistic_c: [0.001, 0.01, 0.1, 1.0, 10.0]
+  boosting: {max_iter: 100, learning_rate: 0.05, max_depth: 3, min_samples_leaf: 20, l2_regularization: 1.0}

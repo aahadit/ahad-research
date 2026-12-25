@@ -151,8 +151,8 @@ def why(right_weight, averaging):
     a.set(xlim=(0, 1), xlabel="Weight the gate gave to the network that was right", ylabel="Images")
     top = n.max() * 1.28
     a.set_ylim(0, top)
-    a.text(0.48, top * 0.97, f"wrong network\nfavoured: {100 * (v <= 0.5).mean():.0f}%", ha="right", va="top", fontsize=7)
-    a.text(0.52, top * 0.97, f"right network\nfavoured: {100 * (v > 0.5).mean():.0f}%", ha="left", va="top", fontsize=7, color=GATE)
+    a.text(0.48, top * 0.97, f"wrong network\nfavored: {100 * (v <= 0.5).mean():.0f}%", ha="right", va="top", fontsize=7)
+    a.text(0.52, top * 0.97, f"right network\nfavored: {100 * (v > 0.5).mean():.0f}%", ha="left", va="top", fontsize=7, color=GATE)
     names = [k for k in ("resnet101", "densenet169", "soft_voting", "fixed_weight", "confidence", "logistic", "mlp", "gate") if k in averaging.index]
     for i, k in enumerate(names):
         r = averaging.loc[k]
@@ -240,7 +240,7 @@ def gradcam(examples: list, hits):
                          fontsize=7, ha="right", va="center")
     ax = fig.add_axes([0.757, 0.125, 0.23, 0.655])
     kinds = {"resnet101": ("ResNet101", RES, "o"), "densenet169": ("DenseNet169", DEN, "s"), "centre": ("always middle of head", OTHER, "D"),
-             "random": ("randomised weights", LIGHT, "^")}
+             "random": ("randomized weights", LIGHT, "^")}
     groups = list(dict.fromkeys(hits.group))
     for i, g in enumerate(groups):
         for q, (k, (lab, c, mk)) in enumerate(kinds.items()):
@@ -254,4 +254,24 @@ def gradcam(examples: list, hits):
     ax.xaxis.grid(True, color="#E6EAEE", lw=0.6)
     ax.set_axisbelow(True)
     ax.legend(loc="lower left", bbox_to_anchor=(-0.1, 1.0), ncols=1, handletextpad=0.2, labelspacing=0.25, borderpad=0)
+    return fig
+
+
+# ------------------------------------------------------------------ follow-up: number of networks
+
+def networks_curve(t):
+    """t: columns kind, networks, error, low, high (percent). Errors against the number of averaged networks."""
+    fig = plt.figure(figsize=(3.5, 2.7))
+    ax = fig.add_axes([0.135, 0.155, 0.84, 0.70])
+    look = {"ResNet101": (RES, "o", "-", -0.09), "DenseNet169": (DEN, "s", "--", 0.0), "mixed": (GATE, "D", "-", 0.09)}
+    for k, (c, mk, ls, dx) in look.items():
+        q = t[t.kind == k].sort_values("networks")
+        ax.plot(q.networks + dx, q.error, ls, color=c, lw=1.2)
+        ax.errorbar(q.networks + dx, q.error, [q.error - q.low, q.high - q.error], fmt=mk, ms=4.2, color=c, elinewidth=0.8,
+                    label={"mixed": "both, mixed"}.get(k, f"{k} only"))
+    ax.set(xlabel="Networks averaged", ylabel="Test error rate (%), 95% interval", xticks=sorted(t[t.kind.isin(look)].networks.unique()))
+    ax.set_ylim(0, None)
+    ax.yaxis.grid(True, color="#E6EAEE", lw=0.6)
+    ax.set_axisbelow(True)
+    ax.legend(loc="lower center", bbox_to_anchor=(0.46, 1.0), ncols=3, handletextpad=0.3, columnspacing=1.0, borderpad=0)
     return fig
